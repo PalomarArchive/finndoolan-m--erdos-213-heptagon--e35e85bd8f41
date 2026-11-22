@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "The Kreisel-Kurz heptagon: seven points in the plane, no three on a line, no four on a circle, with integer distances"
+  description: >-
+    A machine-checked proof that there are seven points in the Euclidean plane, no three on a
+    line and no four on a circle, whose 21 pairwise distances are all integers. This is the case
+    n = 7 of Erdős Problem 213, which asks whether such sets exist for every n; for n >= 8 the
+    question is open, and seven is the largest size known. The proof checks the integral heptagon
+    of diameter 22270 found by Kreisel and Kurz (2008), using the exact coordinates they give,
+    each of the form (a, b sqrt 2002) with a, b rational. Writing every point this way reduces the
+    three conditions to integer identities: each squared distance, each triangle's cross product
+    and each four-point circle determinant equals an explicit integer times a power of 2227 (and,
+    for the last two, sqrt 2002), and the kernel checks those integers with decide. The geometric
+    half proves that a collinear triple has zero cross product and that four concyclic points have
+    zero circle determinant. The construction is classical and no mathematical priority is
+    claimed. It is the statement erdos_213.variants.KK08 of Formal Conjectures, which marks it
+    research solved.
+  authors:
+    - "Finn Doolan"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Finn Doolan"
+
+sources:
+  - title: "There are integral heptagons, no three points on a line, no four on a circle"
+    authors:
+      - "Tobias Kreisel"
+      - "Sascha Kurz"
+    id: "https://doi.org/10.1007/s00454-007-9038-6"
+    type: "paper"
+    location: >-
+      Discrete Comput. Geom. 39 (2008), 786-790; arXiv:0804.1303. The distance matrix (1) and the
+      coordinates of Figure 1, which this entry copies. Read on 22 Nov 2026.
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 213"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/213"
+    type: "web discussion"
+    location: "The problem statement and its status."
+    relationship: "background"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/2207c54d0dbe960de591d280f997b195bf3f6e28/FormalConjectures/ErdosProblems/213.lean"
+    relationship: "builds-on"
+    note: >-
+      Supplies the statement. Challenge.lean copies erdos_213.variants.KK08 and the definitions it
+      uses (Erdos213For, and NonTrilinear and Set.Triplewise from FormalConjecturesForMathlib at the
+      same commit) with attributes removed, ℝ² written out, and Mathlib imported in place of
+      Formal Conjectures' library.
+  - id: "https://github.com/epoch-research/LeanOpenProblems-results/blob/main/runs/erdos-ultima-alpha-1000usd-t4aijzkukl7718bm/Erdos213.erdos_213/Submission/CentralSeven.lean"
+    relationship: "independent"
+    note: >-
+      An earlier sorry-free Lean proof of the same statement Erdos213For 7 (September 2026), from
+      an Epoch AI benchmark run on the open problem. It uses a different seven-point set, of
+      characteristic 77. This entry was written independently and checks the original
+      Kreisel-Kurz heptagon of characteristic 2002 instead.
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.CO"
+  msc2020:
+    - "52C10"
+    - "11D09"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+  notes: >-
+    I chose the problem, directed the literature and novelty checks, and reviewed the work.
+    Claude Code drafted the Lean code and ran the searches for existing formalizations.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Checked locally (Linux): the build, and audit/Axioms.lean, which enforces with #guard_msgs that
+    the main result uses only propext, Classical.choice and Quot.sound. The 21 distances, 35
+    cross products and 35 circle determinants were also recomputed independently in exact
+    rational arithmetic in Python before the Lean was written.
+
+status:
+  scope: >-
+    A full proof of one Formal Conjectures statement, erdos_213.variants.KK08. The only sorry is
+    the placeholder in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - description: >-
+        There are seven points in the plane, no three on a line and no four on a circle, with all
+        pairwise distances integers.
+      declaration: "Erdos213.erdos_213.variants.KK08"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+
+fidelity:
+  divergences: >-
+    None in the statement: Challenge.lean is Formal Conjectures' text with its attributes removed,
+    under Formal Conjectures' names. Challenge imports Mathlib rather than FormalConjecturesUtil and
+    builds with Lean v4.35.0-rc3 rather than Formal Conjectures' v4.33.1. The same proof was
+    first checked against Formal Conjectures itself at v4.33.1.
+
+alignment:
+  namespaces:
+    - "Erdos213"
+    - "Erdos213.Heptagon"
+    - "EuclideanGeometry"
+  statements:
+    - source: "Formal Conjectures, erdos_213.variants.KK08"
+      lean: "Erdos213.erdos_213.variants.KK08"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Thanks to the authors of Lean 4, Mathlib and Formal Conjectures, and to Tobias Kreisel and
+  Sascha Kurz for publishing exact coordinates.
